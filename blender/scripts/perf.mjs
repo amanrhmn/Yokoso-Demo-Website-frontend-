@@ -78,7 +78,7 @@ try {
   }
   console.log(reports);
   writeFileSync(
-    "blender/validation/perf.json",
+    "blender/validation/perf-v3.json",
     JSON.stringify(reports, null, 2),
   );
 } finally {

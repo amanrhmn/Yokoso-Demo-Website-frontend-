@@ -10,7 +10,11 @@ test("Phone poster opens the room, sheet clears tools and keyboard selection per
     "src",
     new RegExp(floor.preview.split("/").pop()!),
   );
+  const download = page.waitForResponse((r) =>
+    r.url().endsWith(floor.mobileModel ?? floor.model),
+  );
   await poster.click();
+  expect((await download).ok()).toBe(true);
   await expect(page).toHaveURL(/floor-plan\?mode=explore$/);
   const top = page.locator(".marker").nth(3);
   await expect(top).toBeVisible();

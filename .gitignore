@@ -26,3 +26,4 @@ Yokoso-Release-*.zip
 /blender/validation/06-draft.json
 /blender/validation/08-interior.json
 *.blend[0-9]*
+__pycache__/

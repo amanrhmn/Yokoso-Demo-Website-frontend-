@@ -13,7 +13,7 @@
     "model": "node scripts/model.mjs",
     "poster": "node scripts/poster.mjs",
     "poster:v2": "node blender/scripts/poster.mjs",
-    "verify:model": "node blender/scripts/layout.mjs && node blender/scripts/verify.mjs restaurant-v2"
+    "verify:model": "node blender/scripts/layout.mjs && node blender/scripts/verify.mjs restaurant-v3 && node blender/scripts/verify.mjs restaurant-v3-mobile"
   },
   "keywords": [],
   "author": "",

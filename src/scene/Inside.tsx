@@ -46,6 +46,8 @@ function clear(x: number, z: number) {
 export function Inside({ seat, keys }: { seat?: string; keys: Controls }) {
   const { gl, invalidate } = useThree(),
     cam = useRef<Camera>(null),
+    velocity = useRef([0, 0]),
+    reduced = useRef(false),
     angles = useRef([0, 0]);
   useEffect(() => {
     invalidate();
@@ -53,6 +55,10 @@ export function Inside({ seat, keys }: { seat?: string; keys: Controls }) {
   const t = tables.find((t) => t.id === seat);
   useLayoutEffect(() => {
     const c = cam.current!;
+    reduced.current = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    velocity.current.fill(0);
     if (t) {
       const side =
         t.shape === "round"
@@ -130,6 +136,7 @@ export function Inside({ seat, keys }: { seat?: string; keys: Controls }) {
       held.delete(e.code);
     }
     function reset() {
+      velocity.current.fill(0);
       held.clear();
       pointer = -1;
     }
@@ -163,8 +170,12 @@ export function Inside({ seat, keys }: { seat?: string; keys: Controls }) {
     );
     c.rotation.set(a[1], a[0], 0, "YXZ");
     if (!t) {
-      const f = k("KeyW") - k("KeyS"),
-        r = k("KeyD") - k("KeyA"),
+      const v = velocity.current,
+        blend = reduced.current ? 1 : 1 - Math.exp(-16 * dt);
+      v[0] += (k("KeyW") - k("KeyS") - v[0]) * blend;
+      v[1] += (k("KeyD") - k("KeyA") - v[1]) * blend;
+      if (Math.hypot(...v) > 0.005) invalidate();
+      const [f, r] = v,
         s = (dt * 1.95) / Math.max(1, Math.hypot(f, r));
       const x = p.x + (r * Math.cos(a[0]) - f * Math.sin(a[0])) * s,
         z = p.z - (f * Math.cos(a[0]) + r * Math.sin(a[0])) * s;
@@ -174,7 +185,7 @@ export function Inside({ seat, keys }: { seat?: string; keys: Controls }) {
     if (keys.current.size) invalidate();
   });
   return (
-    <PerspectiveCamera makeDefault ref={cam} near={0.04} far={75} fov={74} />
+    <PerspectiveCamera makeDefault ref={cam} near={0.04} far={75} fov={68} />
   );
 }
 

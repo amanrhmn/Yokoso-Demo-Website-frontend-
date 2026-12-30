@@ -19,7 +19,10 @@ export function batchRoom(scene: Group) {
       result.add(top);
       return;
     }
-    const key = o.geometry.uuid + o.material.uuid;
+    const key =
+      (o.name.startsWith("Interior_") ? "inside" : "") +
+      o.geometry.uuid +
+      o.material.uuid;
     const list = batches.get(key) ?? [];
     list.push(o);
     batches.set(key, list);
@@ -30,6 +33,12 @@ export function batchRoom(scene: Group) {
     list.forEach((o, i) => batch.setMatrixAt(i, o.matrixWorld));
     batch.receiveShadow = true;
     batch.castShadow = Array.isArray(material) || material.name !== "YK Glass";
+    if (list[0].name.startsWith("Interior_")) {
+      batch.name = "Interior";
+      batch.castShadow = batch.receiveShadow = false;
+    }
+    if (!Array.isArray(material) && material.name === "YK Baked stone")
+      batch.castShadow = batch.receiveShadow = false;
     batch.raycast = () => {};
     result.add(batch);
   }

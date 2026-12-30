@@ -12,12 +12,22 @@ export const site = {
   close: 1380,
 };
 const blender = process.env.NEXT_PUBLIC_FLOOR !== "v1";
+const enhanced = blender && process.env.NEXT_PUBLIC_FLOOR !== "v2";
 export const floor = {
   id: "main",
-  version: blender ? 2 : 1,
-  model: blender ? "/models/restaurant-v2.glb" : "/models/restaurant.glb",
+  version: enhanced ? 3 : blender ? 2 : 1,
+  model: enhanced
+    ? "/models/restaurant-v3.glb"
+    : blender
+      ? "/models/restaurant-v2.glb"
+      : "/models/restaurant.glb",
+  mobileModel: enhanced ? "/models/restaurant-v3-mobile.glb" : undefined,
   entryX: blender ? -2.27 : 0,
-  preview: blender ? "/images/preview-v3.webp" : "/images/preview.webp",
+  preview: enhanced
+    ? "/images/preview-v4.webp"
+    : blender
+      ? "/images/preview-v3.webp"
+      : "/images/preview.webp",
   width: 14,
   depth: 11,
 };

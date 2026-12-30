@@ -1,5 +1,23 @@
 # Yōkoso | Editable dining room
 
+## Current model (v3)
+
+Open [restaurant-v3.blend](models/restaurant-v3.blend) in Blender 5.3.1. Toggle the Architectural lining collection to inspect the interior walls and ceiling. Keep the Interior_ prefix so the browser can hide those pieces in the overview. The floor lighting matches the existing furniture positions. Moving furniture requires a new bake. The 34 places include two bench seats at T07.
+
+The mobile export uses the same geometry with smaller textures. The viewer chooses it at initial widths up to 760 CSS pixels. Both exports keep all nine selectable tops. Use NEXT_PUBLIC_FLOOR=v2 at build time for the preceding model and poster.
+
+### Regenerating from the v2 source
+
+Run these steps from the project root in a working copy. They replace generated v3 files, including the editable v3 project. Save any manual changes separately first.
+
+1. Run `blender -b blender/models/restaurant.blend --python-exit-code 1 -P blender/scripts/upgrade.py -- --unlit`.
+2. Run `blender -b blender/models/restaurant-v3.blend --python-exit-code 1 -P blender/scripts/bake.py` for the floor and reflection map.
+3. Repeat step 1 without `-- --unlit` to pack the floor, export and save the cutaway.
+4. Run `node blender/scripts/mobile.mjs` and `npm run verify:model`. Copy both restaurant-v3 GLBs from blender/exports into public/models after verification.
+5. Build and serve locally on port 3113. Run `node blender/scripts/audit.mjs release --poster` and `node blender/scripts/perf.mjs`. Review the poster, both screen sizes and the performance report before publishing.
+
+## Previous model (v2)
+
 Open [restaurant.blend](models/restaurant.blend) in Blender 5.3.1. The source contains the Yokoso scene and packed maps. The original untitled work is separate in baseline/original.blend. Intermediate numbered files are private session snapshots and include earlier scenes. Use the isolated source for handoff.
 
 ## Layout and materials

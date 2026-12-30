@@ -10,6 +10,7 @@ import {
   Html,
   OrbitControls,
   useGLTF,
+  useTexture,
   useProgress,
 } from "@react-three/drei";
 import {
@@ -20,7 +21,14 @@ import {
   useRef,
   useState,
 } from "react";
-import { Vector3, InstancedMesh } from "three";
+import {
+  Vector3,
+  Matrix4,
+  type Group,
+  InstancedMesh,
+  EquirectangularReflectionMapping,
+  SRGBColorSpace,
+} from "three";
 import type { OrbitControls as Orbit } from "three-stdlib";
 import { Inside, Enclosure, Windows, type Mode } from "./Inside";
 import {
@@ -41,6 +49,70 @@ import { tables, floor } from "@/data/site";
 import { resolveMesh } from "@/services/demo";
 import { batchRoom } from "./batch";
 type Props = SceneProps & { attempt: number; fail: (s: string) => void };
+function Reflections() {
+  const texture = useTexture("/images/room-reflection.jpg");
+  const { scene, invalidate } = useThree();
+  useLayoutEffect(() => {
+    const previous = scene.environment,
+      intensity = scene.environmentIntensity;
+    texture.mapping = EquirectangularReflectionMapping;
+    texture.colorSpace = SRGBColorSpace;
+    texture.needsUpdate = true;
+    scene.environment = texture;
+    scene.environmentIntensity = 0.65;
+    invalidate();
+    return () => {
+      scene.environment = previous;
+      scene.environmentIntensity = intensity;
+    };
+  }, [scene, texture, invalidate]);
+  return null;
+}
+// One instanced draw for the soft contact at the foot of each place setting.
+function TableShadows({ scene }: { scene: Group }) {
+  const ref = useRef<InstancedMesh>(null);
+  const matrices = useMemo(() => {
+    const result: Matrix4[] = [];
+    scene.traverse((o) => {
+      const size = o.name.startsWith("Porcelain")
+        ? 0.36
+        : o.name.startsWith("Tumbler")
+          ? 0.136
+          : o.name.startsWith("Amber") || o.name.startsWith("Vase")
+            ? 0.22
+            : 0;
+      if (!size) return;
+      const p = o.getWorldPosition(new Vector3());
+      result.push(
+        new Matrix4()
+          .makeRotationX(-Math.PI / 2)
+          .scale(new Vector3(size, size, 1))
+          .setPosition(p.x, 0.751, p.z),
+      );
+    });
+    return result;
+  }, [scene]);
+  useLayoutEffect(() => {
+    const mesh = ref.current!;
+    matrices.forEach((m, i) => mesh.setMatrixAt(i, m));
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [matrices]);
+  return (
+    <instancedMesh
+      ref={ref}
+      args={[undefined, undefined, matrices.length]}
+      raycast={() => {}}
+    >
+      <planeGeometry />
+      <shaderMaterial
+        transparent
+        depthWrite={false}
+        vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}"
+        fragmentShader="varying vec2 vUv; void main(){float d=length(vUv-.5);gl_FragColor=vec4(.095,.044,.015,.62*(1.-smoothstep(.16,.5,d)));}"
+      />
+    </instancedMesh>
+  );
+}
 function Model({
   states,
   id,
@@ -49,9 +121,18 @@ function Model({
   labels,
   inside,
 }: Props & { labels: boolean; inside: boolean }) {
-  const { scene } = useGLTF(floor.model + (attempt ? "?retry=" + attempt : ""));
+  const [url] = useState(() =>
+    floor.mobileModel && window.matchMedia("(max-width: 760px)").matches
+      ? floor.mobileModel
+      : floor.model,
+  );
+  const { scene } = useGLTF(url + (attempt ? "?retry=" + attempt : ""));
   const [hover, setHover] = useState<string>();
   const model = useMemo(() => batchRoom(scene), [scene]);
+  useLayoutEffect(() => {
+    for (const part of model.children)
+      if (part.name === "Interior") part.visible = inside;
+  }, [model, inside]);
   useEffect(
     () => () => {
       model.traverse((m) => {
@@ -63,6 +144,7 @@ function Model({
   return (
     <>
       {/* The room is static. Cache the sun shadow when the GLB mounts. */}
+      {floor.version === 3 && <TableShadows scene={scene} />}
       <directionalLight
         castShadow
         shadow-autoUpdate={false}
@@ -78,7 +160,7 @@ function Model({
         shadow-bias={-0.00015}
         shadow-radius={3}
         position={[-5, 10, -5]}
-        intensity={inside ? 1.64 : 2.25}
+        intensity={inside ? 1.28 : 2.05}
         color="#fff0df"
       />
       <primitive
@@ -137,15 +219,17 @@ function Model({
           </small>
         </Html>
       )}
-      <ContactShadows
-        frames={1}
-        resolution={1024}
-        position={[0, 0.015, 0]}
-        scale={17}
-        blur={1.35}
-        far={2}
-        opacity={0.65}
-      />
+      {floor.version !== 3 && (
+        <ContactShadows
+          frames={1}
+          resolution={1024}
+          position={[0, 0.015, 0]}
+          scale={17}
+          blur={1.35}
+          far={2}
+          opacity={0.65}
+        />
+      )}
     </>
   );
 }
@@ -323,7 +407,7 @@ export default function Room(props: Props) {
           }
         >
           <hemisphereLight
-            intensity={inside ? 1.54 : 1.24}
+            intensity={inside ? 0.77 : 1.08}
             color="#fff0da"
             groundColor="#ac8d83"
           />
@@ -348,6 +432,7 @@ export default function Room(props: Props) {
           )}
           <Suspense fallback={null}>
             <Windows />
+            {floor.version === 3 && <Reflections />}
           </Suspense>
           <Suspense fallback={null}>
             <Model {...props} labels={labels} inside={inside} />
