@@ -1,6 +1,6 @@
-import "@fontsource-variable/inter";
-import "@fontsource-variable/playfair-display";
-import "@fontsource-variable/playfair-display/wght-italic.css";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./globals.css";
 import "./polish.css";
 import Nav from "@/components/Nav";

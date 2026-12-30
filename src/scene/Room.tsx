@@ -119,7 +119,7 @@ function Model({
                   aria-pressed={id === t.id}
                   onClick={() => pick(t.id)}
                 >
-                  <span data-state={states[i]}>
+                  <span data-availability={states[i]}>
                     {symbols[states[i]]} {t.id}
                     <em className="capacity"> · {t.capacity} seats</em>
                   </span>

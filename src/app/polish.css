@@ -63,6 +63,13 @@ body:has(.visitPage) footer .contact {
 .browse .rail {
   margin: 16px 0 4px;
 }
+@media (min-width: 961px) {
+  .browse .rail button {
+    padding-inline: clamp(10px, 1vw, 16px);
+    font-size: 15px;
+    font-weight: 500;
+  }
+}
 .resultLine,
 .cardHeading {
   display: flex;

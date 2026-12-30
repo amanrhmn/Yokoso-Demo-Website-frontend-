@@ -136,7 +136,7 @@ export default function Plan() {
                   <span>
                     {t.zone} · {t.capacity}
                   </span>
-                  <span data-state={states[i]}>
+                  <span data-availability={states[i]}>
                     {symbols[states[i]]} {states[i]}
                   </span>
                 </button>
@@ -199,7 +199,7 @@ export default function Plan() {
                     width="88"
                     height="48"
                     rx={t.shape === "round" ? 24 : 5}
-                    data-state={states[i]}
+                    data-availability={states[i]}
                     stroke={id === t.id ? "#80caff" : "transparent"}
                     strokeWidth="3"
                   />
@@ -219,7 +219,7 @@ export default function Plan() {
               {Object.entries(symbols)
                 .filter(([s]) => s !== "Unchecked")
                 .map(([s, icon]) => (
-                  <span key={s} data-state={s}>
+                  <span key={s} data-availability={s}>
                     {icon} {s}
                   </span>
                 ))}
@@ -256,7 +256,7 @@ export default function Plan() {
                       : "Rectangular table"}
               </p>
               {current && (
-                <span data-state={status}>
+                <span data-availability={status}>
                   {symbols[status]} {status}
                 </span>
               )}

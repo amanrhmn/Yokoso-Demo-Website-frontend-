@@ -2,8 +2,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { House, BookOpen, Box, CalendarDays, MapPin, Menu } from "lucide-react";
-import { Modal } from "./ui";
+import {
+  House,
+  BookOpen,
+  Box,
+  CalendarDays,
+  MapPin,
+  Menu,
+  X,
+  ArrowUpRight,
+} from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { tour } from "@/data/site";
 const links = [
   "/",
@@ -27,7 +36,7 @@ const icons = [House, BookOpen, Box, CalendarDays, MapPin];
 export default function Nav() {
   const [open, set] = useState(false),
     path = usePathname();
-  const link = (i: number, mobile = false) => {
+  const link = (i: number, mode: "header" | "mobile" | "panel" = "header") => {
     const Icon = icons[i];
     return (
       <Link
@@ -37,8 +46,11 @@ export default function Nav() {
         href={links[i]}
         aria-current={path === links[i].split("?")[0] ? "page" : undefined}
       >
-        {mobile && <Icon size={20} />}
+        {mode === "mobile" && <Icon size={20} />}
         {names[i]}
+        {mode === "panel" && (
+          <ArrowUpRight aria-hidden size={19} strokeWidth={1.5} />
+        )}
       </Link>
     );
   };
@@ -54,21 +66,53 @@ export default function Nav() {
           <Link className="outlineBtn" href="/reservations">
             Reserve a Table
           </Link>
-          <button
-            aria-label="Open navigation"
-            aria-expanded={open}
-            onClick={() => set(true)}
-          >
-            <Menu size={28} />
-          </button>
+          <Dialog.Root open={open} onOpenChange={set}>
+            <Dialog.Trigger aria-label="Open navigation">
+              <Menu size={28} />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="shade" />
+              <Dialog.Content
+                className="siteMenu"
+                aria-describedby={undefined}
+                onOpenAutoFocus={(event) => {
+                  event.preventDefault();
+                  (event.target as HTMLElement).focus({ preventScroll: true });
+                }}
+              >
+                <Dialog.Title className="sr-only">Navigation</Dialog.Title>
+                <div className="siteMenuTop">
+                  <Link
+                    href="/"
+                    className="logo"
+                    aria-label="Yōkoso home"
+                    onClick={() => set(false)}
+                  >
+                    <span />
+                    <span />
+                  </Link>
+                  <Dialog.Close aria-label="Close navigation">
+                    <X size={24} strokeWidth={1.5} />
+                  </Dialog.Close>
+                </div>
+                <nav aria-label="Explore Yōkoso">
+                  {[0, 1, 2, 6, 5, 4].map((i) => link(i, "panel"))}
+                </nav>
+                <div className="siteMenuBooking">
+                  <Link
+                    href="/reservations"
+                    className="btn"
+                    onClick={() => set(false)}
+                  >
+                    <CalendarDays size={19} /> Reserve a Table
+                  </Link>
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
       </header>
-      <nav className="mobile">{icons.map((_, i) => link(i, true))}</nav>
-      {open && (
-        <Modal title="Navigation" close={() => set(false)} kind="drawer">
-          {links.map((_, i) => link(i))}
-        </Modal>
-      )}
+      <nav className="mobile">{icons.map((_, i) => link(i, "mobile"))}</nav>
     </>
   );
 }

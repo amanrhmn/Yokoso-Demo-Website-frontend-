@@ -1,5 +1,7 @@
 @import "tailwindcss";
 :root {
+  --display: "Cormorant Garamond Variable", Georgia, serif;
+  --text: "Hanken Grotesk Variable", system-ui, sans-serif;
   --ink: #17130f;
   --gold: #dfb56b;
   --cream: #f5f1e9;
@@ -16,17 +18,17 @@ html {
 body {
   background: #110f0d;
   color: var(--cream);
-  font:
-    15px/1.65 "Inter Variable",
-    sans-serif;
+  font: 16px/1.58 var(--text);
+  font-kerning: normal;
 }
 h1,
 h2,
 h3 {
-  font-family: "Playfair Display Variable", serif;
-  font-weight: 450;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-family: var(--display);
+  font-weight: 520;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
 }
 h1 {
   font-size: clamp(42px, 5vw, 84px);
@@ -37,8 +39,23 @@ h2 {
   margin: 20px 0 34px;
 }
 h3 {
-  font-size: 25px;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
   margin: 16px 0 10px;
+}
+.cardHeading b,
+.dishMeta,
+.panel select,
+.panel input,
+.marker {
+  font-variant-numeric: tabular-nums;
+}
+header nav,
+.btn,
+.under {
+  letter-spacing: 0.025em;
 }
 em,
 .eyebrow,
@@ -183,8 +200,8 @@ header [aria-current] {
 .scroll {
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.21em;
-  font-weight: 550;
+  letter-spacing: 0.235em;
+  font-weight: 620;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -196,11 +213,15 @@ header [aria-current] {
   background: currentColor;
 }
 .intro h1 {
-  font-size: clamp(60px, 6.55vw, 114px);
+  font-size: clamp(60px, 7.1vw, 124px);
   margin: 26px 0;
-  line-height: 1.065;
-  font-weight: 450;
-  letter-spacing: -0.04em;
+  line-height: 0.98;
+  font-weight: 480;
+  letter-spacing: -0.045em;
+}
+.intro h1 em {
+  font-weight: 500;
+  letter-spacing: -0.035em;
 }
 .intro p {
   font-size: clamp(16px, 1.3vw, 22px);
@@ -259,7 +280,7 @@ header [aria-current] {
   flex-shrink: 0;
 }
 .panel h2 {
-  font-size: clamp(31px, 2.5vw, 42px);
+  font-size: clamp(34px, 2.8vw, 46px);
   margin: 0 0 24px;
 }
 .panel label {
@@ -343,7 +364,7 @@ footer,
   display: flex;
   align-items: center;
   gap: 14px;
-  font: 22px "Playfair Display Variable";
+  font: 560 24px/1.15 var(--display);
 }
 #highlights svg {
   color: var(--gold);
@@ -377,7 +398,7 @@ footer,
   color: white;
   padding: 8px 16px;
   border-radius: 26px;
-  font: 16px "Inter Variable";
+  font: 550 16px var(--text);
 }
 .gridCards {
   display: grid;
@@ -452,15 +473,65 @@ footer small {
   background: var(--ink);
   border-radius: 50%;
 }
-.drawer {
-  margin: 0 0 0 auto;
-  height: 100dvh;
-  max-height: none;
+.siteMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: env(safe-area-inset-top) max(6vw, env(safe-area-inset-right))
+    env(safe-area-inset-bottom) max(6vw, env(safe-area-inset-left));
+  background:
+    linear-gradient(180deg, #110e0cf7 2%, #110e0ce8 48%, #110e0c99 100%),
+    url("/images/hero.webp") center / cover #110e0c;
   display: flex;
   flex-direction: column;
-  padding-top: 80px;
-  font: 30px "Playfair Display Variable";
-  gap: 15px;
+  outline: none;
+}
+.siteMenuTop,
+.siteMenu nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f5dfb72b;
+}
+.siteMenuTop {
+  flex: none;
+  min-height: clamp(68px, 10dvh, 90px);
+}
+.siteMenuTop button {
+  border: 1px solid #f5dfb74d;
+  border-radius: 50%;
+}
+.siteMenu nav {
+  margin-block: auto;
+  padding-top: clamp(8px, 2dvh, 32px);
+}
+.siteMenu nav a {
+  min-height: clamp(48px, 8.7dvh, 82px);
+  font: 500 clamp(28px, 4.6dvh, 42px)/1.12 var(--display);
+  letter-spacing: -0.025em;
+}
+.siteMenu nav svg {
+  opacity: 0.62;
+  margin-right: 6px;
+}
+.siteMenu nav [aria-current] svg {
+  opacity: 1;
+}
+.siteMenuBooking {
+  padding-block: clamp(18px, 4dvh, 42px);
+}
+.siteMenuBooking .btn {
+  width: 100%;
+  min-height: 54px;
+}
+@media (max-height: 480px) and (min-width: 560px) {
+  .siteMenu nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6vw;
+  }
 }
 .lightbox {
   width: 100%;
@@ -497,6 +568,8 @@ textarea {
 }
 @media (max-width: 1100px) {
   :root {
+    --display: "Cormorant Garamond Variable", Georgia, serif;
+    --text: "Hanken Grotesk Variable", system-ui, sans-serif;
     --pad: 4vw;
   }
   header nav {
@@ -563,6 +636,8 @@ textarea {
 }
 @media (max-width: 700px) {
   :root {
+    --display: "Cormorant Garamond Variable", Georgia, serif;
+    --text: "Hanken Grotesk Variable", system-ui, sans-serif;
     --pad: 5vw;
   }
   header {
@@ -576,7 +651,7 @@ textarea {
     gap: 44px;
   }
   .intro h1 {
-    font-size: 12.4vw;
+    font-size: 13.4vw;
     margin: 18px 0;
   }
   .eyebrow {
@@ -617,7 +692,7 @@ textarea {
     gap: 8px;
   }
   .panel h2 {
-    font-size: 28px;
+    font-size: 31px;
     margin-bottom: 18px;
   }
   .panel .btn {
@@ -723,7 +798,7 @@ textarea {
   justify-content: start;
   margin-top: 12px;
 }
-[data-state] {
+[data-availability] {
   --tone: #595048;
   background: var(--tone);
   fill: var(--tone);
@@ -732,20 +807,20 @@ textarea {
   padding: 5px 9px;
   border-radius: 4px;
 }
-[data-state="Selected"] {
+[data-availability="Selected"] {
   --tone: #215991;
   outline: 2px solid #85cbff;
 }
-[data-state="Available"] {
+[data-availability="Available"] {
   --tone: #196152;
 }
-[data-state="Booked"] {
+[data-availability="Booked"] {
   --tone: #843e3e;
 }
-[data-state="Unavailable"] {
+[data-availability="Unavailable"] {
   --tone: #515151;
 }
-[data-state^="Insufficient"] {
+[data-availability^="Insufficient"] {
   --tone: #764b21;
 }
 .rows button {
@@ -794,16 +869,19 @@ textarea {
   background: transparent;
 }
 .marker span {
-  transition: box-shadow .18s, background .18s;
+  transition:
+    box-shadow 0.18s,
+    background 0.18s;
   padding: 4px 6px;
   white-space: nowrap;
   box-shadow: 0 2px 8px #0006;
 }
-.marker:hover span, .marker[data-hover="true"] span {
+.marker:hover span,
+.marker[data-hover="true"] span {
   box-shadow: 0 0 0 2px #edc675;
 }
 .marker[aria-pressed="true"] {
-  animation: rise .22s ease-out;
+  animation: rise 0.22s ease-out;
 }
 .marker[aria-pressed="true"] span {
   outline: 3px solid #77c7ff;
