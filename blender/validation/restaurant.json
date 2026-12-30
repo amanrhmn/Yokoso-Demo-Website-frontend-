@@ -1,0 +1,84 @@
+{
+  "hits": [
+    [
+      "table_T01",
+      -4.4,
+      0.84,
+      -3.55,
+      "rectangle",
+      2
+    ],
+    [
+      "table_T02",
+      0,
+      0.84,
+      -3.55,
+      "rectangle",
+      2
+    ],
+    [
+      "table_T03",
+      4.4,
+      0.84,
+      -3.55,
+      "rectangle",
+      2
+    ],
+    [
+      "table_T04",
+      -4.4,
+      0.84,
+      0,
+      "round",
+      4
+    ],
+    [
+      "table_T05",
+      0,
+      0.84,
+      0,
+      "round",
+      4
+    ],
+    [
+      "table_T06",
+      4.4,
+      0.84,
+      0,
+      "round",
+      4
+    ],
+    [
+      "table_T07",
+      -4.4,
+      0.84,
+      3.55,
+      "rectangle",
+      4
+    ],
+    [
+      "table_T08",
+      0,
+      0.84,
+      3.55,
+      "rectangle",
+      6
+    ],
+    [
+      "table_T09",
+      4.4,
+      0.84,
+      3.55,
+      "rectangle",
+      6
+    ]
+  ],
+  "chairs": 32,
+  "ms": 136.40000000223517,
+  "triangles": 78240,
+  "rawCalls": 262,
+  "batchedCalls": 29,
+  "materials": 16,
+  "textures": [],
+  "bytes": 1767928
+}

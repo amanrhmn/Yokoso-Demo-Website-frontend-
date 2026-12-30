@@ -8,3 +8,21 @@ test-results/
 playwright-report/
 
 Yokoso-Release-*.zip
+
+# Private recovery copies, work in progress and generated comparison captures
+/blender/baseline/
+/blender/checkpoints/
+/blender/replay/
+/blender/exports/*-draft.glb
+/blender/exports/08-interior.glb
+/blender/exports/legacy.glb
+/blender/renders/*
+!/blender/renders/architecture.png
+!/blender/renders/final-1440-preview.png
+!/blender/renders/final-390-selected.png
+!/blender/renders/final-*.json
+/blender/validation/*.log
+/blender/validation/*.txt
+/blender/validation/06-draft.json
+/blender/validation/08-interior.json
+*.blend[0-9]*

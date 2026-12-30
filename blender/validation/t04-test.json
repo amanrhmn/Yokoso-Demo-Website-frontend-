@@ -1,0 +1,19 @@
+{
+  "hits": [
+    [
+      "table_T04",
+      -4.4,
+      0.722,
+      0,
+      "round",
+      4
+    ]
+  ],
+  "chairs": 2,
+  "ms": 15.600000001490116,
+  "triangles": 1836,
+  "rawCalls": 13,
+  "materials": 4,
+  "textures": [],
+  "bytes": 38420
+}

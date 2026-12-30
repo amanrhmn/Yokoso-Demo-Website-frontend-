@@ -1,0 +1,89 @@
+{
+  "width": 14,
+  "depth": 11,
+  "windows": "-Z",
+  "entrance": "+Z",
+  "tables": [
+    {
+      "id": "T01",
+      "mesh": "table_T01",
+      "x": -4.4,
+      "z": -3.55,
+      "shape": "rectangle",
+      "zone": "Window seats",
+      "capacity": 2
+    },
+    {
+      "id": "T02",
+      "mesh": "table_T02",
+      "x": 0,
+      "z": -3.55,
+      "shape": "rectangle",
+      "zone": "Window seats",
+      "capacity": 2
+    },
+    {
+      "id": "T03",
+      "mesh": "table_T03",
+      "x": 4.4,
+      "z": -3.55,
+      "shape": "rectangle",
+      "zone": "Window seats",
+      "capacity": 2
+    },
+    {
+      "id": "T04",
+      "mesh": "table_T04",
+      "x": -4.4,
+      "z": 0,
+      "shape": "round",
+      "zone": "Central lounge",
+      "capacity": 4
+    },
+    {
+      "id": "T05",
+      "mesh": "table_T05",
+      "x": 0,
+      "z": 0,
+      "shape": "round",
+      "zone": "Central lounge",
+      "capacity": 4
+    },
+    {
+      "id": "T06",
+      "mesh": "table_T06",
+      "x": 4.4,
+      "z": 0,
+      "shape": "round",
+      "zone": "Central lounge",
+      "capacity": 4
+    },
+    {
+      "id": "T07",
+      "mesh": "table_T07",
+      "x": -4.4,
+      "z": 3.55,
+      "shape": "rectangle",
+      "zone": "Banquette",
+      "capacity": 4
+    },
+    {
+      "id": "T08",
+      "mesh": "table_T08",
+      "x": 0,
+      "z": 3.55,
+      "shape": "rectangle",
+      "zone": "Group dining",
+      "capacity": 6
+    },
+    {
+      "id": "T09",
+      "mesh": "table_T09",
+      "x": 4.4,
+      "z": 3.55,
+      "shape": "rectangle",
+      "zone": "Group dining",
+      "capacity": 6
+    }
+  ]
+}

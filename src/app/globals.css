@@ -794,9 +794,16 @@ textarea {
   background: transparent;
 }
 .marker span {
+  transition: box-shadow .18s, background .18s;
   padding: 4px 6px;
   white-space: nowrap;
   box-shadow: 0 2px 8px #0006;
+}
+.marker:hover span, .marker[data-hover="true"] span {
+  box-shadow: 0 0 0 2px #edc675;
+}
+.marker[aria-pressed="true"] {
+  animation: rise .22s ease-out;
 }
 .marker[aria-pressed="true"] span {
   outline: 3px solid #77c7ff;
@@ -814,8 +821,7 @@ textarea {
   }
   .workspace aside.sheet {
     display: block;
-    position: sticky;
-    bottom: 0;
+    position: relative;
     z-index: 9;
     margin-top: 12px;
     padding: 12px 18px;
@@ -837,7 +843,7 @@ textarea {
   }
   .scene,
   .map {
-    height: clamp(320px, 49dvh, 510px);
+    height: clamp(320px, 45dvh, 510px);
   }
   .plan h1 {
     font-size: 32px;

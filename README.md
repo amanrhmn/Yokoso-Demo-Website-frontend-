@@ -1,6 +1,8 @@
 # Yōkoso · Private frontend demo
 A Next.js App Router demonstration for Ultra Bulb IT. All availability is simulated. No customer data is sent to a restaurant.
 
+The default floor uses the local [Blender source and handoff guide](blender/scene-documentation.md). See [model checks](docs/3d-asset-specification.md) and [phase history](docs/blender-progress.md). Set NEXT_PUBLIC_FLOOR=v1 before building to restore the original pair.
+
 ![Yōkoso desktop homepage](docs/previews/home1440.png)
 
 [Mobile preview](docs/previews/home390.png) · [3D dining floor](docs/previews/floor.png) · [Test report](docs/testing.md)

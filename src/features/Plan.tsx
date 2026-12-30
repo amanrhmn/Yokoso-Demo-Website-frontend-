@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useBooking, applyVisit, update } from "@/stores/booking";
-import { tables } from "@/data/site";
+import { floor, tables } from "@/data/site";
 import { valid, pretty, day, url } from "@/domain/visit";
 import { getAvailability } from "@/services/demo";
 import { Modal } from "@/components/ui";
@@ -74,6 +74,12 @@ export default function Plan() {
   function pick(value: string) {
     update({ id: value, message: undefined });
     inspect(true);
+    if (view !== "List" && matchMedia("(max-width: 960px)").matches)
+      requestAnimationFrame(() =>
+        document
+          .querySelector(".workspace .sheet")
+          ?.scrollIntoView({ block: "nearest" }),
+      );
   }
   const status = states.find((_, i) => tables[i].id === id);
   if (!ready) return <section>Preparing the floor…</section>;
@@ -137,7 +143,7 @@ export default function Plan() {
               aria-label="Seating plan"
             >
               <path
-                d="M150 315H6V8H354V315H210"
+                d={`M${150 + floor.entryX * 26} 315H6V8H354V315H${210 + floor.entryX * 26}`}
                 stroke="#a88b5c"
                 fill="none"
                 strokeWidth="3"
@@ -197,7 +203,7 @@ export default function Plan() {
                   <text y="14">{t.capacity} seats</text>
                 </g>
               ))}
-              <text x="180" y="319">
+              <text x={180 + floor.entryX * 26} y="319">
                 ↑ Entry
               </text>
             </svg>

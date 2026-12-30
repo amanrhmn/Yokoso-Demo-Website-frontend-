@@ -1,5 +1,10 @@
 "use client";
-import { Canvas, useThree, useFrame } from "@react-three/fiber";
+import {
+  Canvas,
+  useThree,
+  useFrame,
+  type ThreeEvent,
+} from "@react-three/fiber";
 import {
   ContactShadows,
   Html,
@@ -15,49 +20,18 @@ import {
   useRef,
   useState,
 } from "react";
-import { Vector3, Mesh, InstancedMesh, Matrix4, Group } from "three";
+import { Vector3, InstancedMesh } from "three";
 import type { OrbitControls as Orbit } from "three-stdlib";
 import { Minus, Plus, Focus, RotateCcw } from "lucide-react";
 import { symbols, type SceneProps } from "@/features/Plan";
 import { tables, floor } from "@/data/site";
 import { resolveMesh } from "@/services/demo";
+import { batchRoom } from "./batch";
 type Props = SceneProps & { attempt: number; fail: (s: string) => void };
-function batchChairs(scene: Group) {
-  const sceneCopy = scene.clone(),
-    batches = new Map<string, { mesh: Mesh; matrices: Matrix4[] }>();
-  sceneCopy.updateMatrixWorld();
-  for (const group of [...sceneCopy.children])
-    if (group.name.startsWith("chair_")) {
-      group.traverse((m) => {
-        if (m instanceof Mesh) {
-          const key = m.geometry.uuid + m.material.uuid;
-          const batch = batches.get(key) || {
-            mesh: m,
-            matrices: [] as Matrix4[],
-          };
-          batch.matrices.push(m.matrixWorld.clone());
-          batches.set(key, batch);
-        }
-      });
-      sceneCopy.remove(group);
-    }
-  for (const { mesh, matrices } of batches.values()) {
-    const instances = new InstancedMesh(
-      mesh.geometry,
-      mesh.material,
-      matrices.length,
-    );
-    matrices.forEach((m, i) => instances.setMatrixAt(i, m));
-    sceneCopy.add(instances);
-  }
-  for (const t of tables)
-    if (sceneCopy.getObjectsByProperty("name", t.mesh).length !== 1)
-      throw Error("Invalid floor manifest");
-  return sceneCopy;
-}
 function Model({ states, id, pick, attempt }: Props) {
   const { scene } = useGLTF(floor.model + (attempt ? "?retry=" + attempt : ""));
-  const model = useMemo(() => batchChairs(scene), [scene]);
+  const [hover, setHover] = useState<string>();
+  const model = useMemo(() => batchRoom(scene), [scene]);
   useEffect(
     () => () => {
       model.traverse((m) => {
@@ -71,22 +45,33 @@ function Model({ states, id, pick, attempt }: Props) {
       <primitive
         object={model}
         dispose={null}
-        onClick={(e: { delta: number; object: { name: string } }) => {
+        onPointerOver={(e: ThreeEvent<PointerEvent>) => {
+          e.stopPropagation();
+          setHover(resolveMesh(e.object.name));
+        }}
+        onPointerOut={() => setHover(undefined)}
+        onClick={(e: ThreeEvent<MouseEvent>) => {
+          e.stopPropagation();
           const key = resolveMesh(e.object.name);
           if (key && e.delta < 6) pick(key);
         }}
       />
       {tables.map((t, i) => (
-        <group key={t.id} position={[t.x, 1.08, t.z]}>
+        <group key={t.id} position={[t.x, 1.72, t.z]}>
           {id === t.id && (
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1, 0]}>
-              <ringGeometry args={[1.37, 1.48, 48]} />
+            <mesh
+              rotation={[-Math.PI / 2, 0, 0]}
+              position={[0, -1.685, 0]}
+              scale={[t.capacity === 6 ? 1.28 : 1, 1, 1]}
+            >
+              <ringGeometry args={[1.24, 1.31, 64]} />
               <meshBasicMaterial color="#329cff" />
             </mesh>
           )}
           <Html center zIndexRange={[3, 1]}>
             <button
               className="marker"
+              data-hover={hover === t.id}
               aria-label={t.id + " " + states[i]}
               aria-pressed={id === t.id}
               onClick={() => pick(t.id)}
@@ -98,7 +83,7 @@ function Model({ states, id, pick, attempt }: Props) {
           </Html>
         </group>
       ))}
-      <Html center position={[0, 0.1, 5.35]} zIndexRange={[2, 1]}>
+      <Html center position={[floor.entryX, 0.1, 5.35]} zIndexRange={[2, 1]}>
         <small
           style={{ whiteSpace: "nowrap", background: "#17130f", padding: 3 }}
         >
@@ -128,7 +113,7 @@ function Rig({
 }) {
   const { camera, size, invalidate, gl } = useThree(),
     controls = useRef<Orbit>(null);
-  const fit = Math.min(size.width / 18.8, size.height / 15.7);
+  const fit = Math.min(size.width / 18.5, size.height / 15.2);
   const target = useRef<{ point: Vector3; zoom: number; pos: Vector3 } | null>(
     null,
   );
@@ -149,6 +134,11 @@ function Rig({
     const c = controls.current,
       action = command.action;
     if (!c || !action) return;
+    // Consume residual pointer motion before starting a camera command.
+    const damping = c.enableDamping;
+    c.enableDamping = false;
+    c.update();
+    c.enableDamping = damping;
     const t = tables.find((t) => t.id === id);
     const point = c.target.clone(),
       pos = camera.position.clone();
@@ -239,8 +229,8 @@ export default function Room(props: Props) {
             intensity={2.05}
             color="#fff0df"
           />
-          <pointLight position={[-4, 3, -4]} intensity={32} color="#ffae58" />
-          <pointLight position={[4, 3, -4]} intensity={35} color="#ffae58" />
+          <pointLight position={[-4, 3, -4]} intensity={17} color="#ffae58" />
+          <pointLight position={[4, 3, -4]} intensity={17} color="#ffae58" />
           <Rig command={command} id={props.id} fail={props.fail} />
           <Suspense fallback={null}>
             <Model {...props} />

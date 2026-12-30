@@ -11,11 +11,13 @@ export const site = {
   friday: 840,
   close: 1380,
 };
+const blender = process.env.NEXT_PUBLIC_FLOOR !== "v1";
 export const floor = {
   id: "main",
-  version: 1,
-  model: "/models/restaurant.glb",
-  preview: "/images/preview.webp",
+  version: blender ? 2 : 1,
+  model: blender ? "/models/restaurant-v2.glb" : "/models/restaurant.glb",
+  entryX: blender ? -2.27 : 0,
+  preview: blender ? "/images/preview-v2.webp" : "/images/preview.webp",
   width: 14,
   depth: 11,
 };

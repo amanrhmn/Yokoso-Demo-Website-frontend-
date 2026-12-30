@@ -175,5 +175,5 @@ for (const t of tables) {
 for (const [color, list] of batch)
   room.add(new T.Mesh(mergeGeometries(list), material(color)));
 const data = await new GLTFExporter().parseAsync(room, { binary: true });
-mkdirSync("public/models", { recursive: true });
-writeFileSync("public/models/restaurant.glb", new Uint8Array(data));
+mkdirSync("blender/exports", { recursive: true });
+writeFileSync("blender/exports/legacy.glb", new Uint8Array(data));

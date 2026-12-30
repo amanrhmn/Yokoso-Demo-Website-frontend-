@@ -4,7 +4,8 @@ All paths below are under public unless noted. Approval is pending restaurant re
 - images/hero.webp — generated twilight dining room concept for home and reservations. Replace with a licensed venue photograph.
 - images/room0.webp through room3.webp — generated window, lounge, main room and place-setting studies. Replace with approved originals.
 - images/dish0.webp through dish8.webp — generated food illustrations for the six named dishes, dumplings, beef and soup. Reused across categories. Replace with accurate photos for each dish.
-- models/restaurant.glb and images/preview.webp — generated from the editable model script. Verify against measured plans.
+- models/restaurant-v2.glb and images/preview-v2.webp — current Blender cutaway and matching Cycles poster. Seven local textures are embedded. Source, modular furniture, scripts, captures and recovery copies live in [blender](../blender/scene-documentation.md).
+- models/restaurant.glb and images/preview.webp — original procedural pair retained for rollback. The v2 modeling pass used the written brief and the existing concept studies. Original Maps imagery and measurements were unavailable.
 - Eight supplied Maps screenshots guided materials and spatial details only. No screenshot or Maps UI is distributed.
 - Inter and Playfair Display variable fonts are packaged from Fontsource. See their installed LICENSE files.
 

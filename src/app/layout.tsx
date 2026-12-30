@@ -5,6 +5,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import { Contact } from "@/components/shared";
 export const metadata = {
+  icons: { icon: "/images/logo.png" },
   title: {
     default: "Yōkoso | Pan-Asian Dining in Sylhet",
     template: "%s | Yōkoso",

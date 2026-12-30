@@ -1,0 +1,34 @@
+[
+  {
+    "chrome": "159.0.8154.113",
+    "width": 1440,
+    "navigationToMarkersMs": 1354.800000000745,
+    "model": [
+      [
+        "http://127.0.0.1:3113/models/restaurant-v2.glb",
+        12.600000001490116
+      ]
+    ],
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "seconds": 4.10589999999851,
+    "rafHz": 75.01400423783136,
+    "drawnFramesPerSecond": 74.77045227602022,
+    "medianCalls": 108
+  },
+  {
+    "chrome": "159.0.8154.113",
+    "width": 390,
+    "navigationToMarkersMs": 1023.5999999977648,
+    "model": [
+      [
+        "http://127.0.0.1:3113/models/restaurant-v2.glb",
+        14.199999999254942
+      ]
+    ],
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "seconds": 4.1063999999985095,
+    "rafHz": 75.0048704461601,
+    "drawnFramesPerSecond": 74.76134813951671,
+    "medianCalls": 108
+  }
+]
