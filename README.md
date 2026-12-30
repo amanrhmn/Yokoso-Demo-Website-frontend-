@@ -7,6 +7,12 @@ The default floor uses the local [Blender source and handoff guide](blender/scen
 
 [Mobile preview](docs/previews/home390.png) · [3D dining floor](docs/previews/floor.png) · [Test report](docs/testing.md)
 
+## Explore the updated room
+
+Open the homepage floor preview. Use the tag icon to hide table labels or select a table and choose **View from** for a seated perspective. Drag to look around. **Walk inside** starts at the entrance. Move with WASD or hold the on-screen arrows. **Overview** returns to the plan with the table still selected. Escape closes the expanded view.
+
+The viewer adds lighting, a backdrop and an interior shell to the existing Blender export at runtime. The camera positions and walking boundaries approximate the illustrated layout. The homepage poster is a static capture of this scene in `public/images/preview-v3.webp`. The dusk backdrop and menu pictures are illustrative.
+
 ## Run locally
 Use Node 24 and npm. From the repository root run `npm ci`, then `npm run dev` and open http://localhost:3000. No environment variables or credentials are required.
 

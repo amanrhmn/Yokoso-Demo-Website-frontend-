@@ -143,8 +143,8 @@ export const dishes = rows.map(
     category,
     price,
     description,
-    image: "/images/dish" + pic + ".webp",
-    alt: rows[pic][0] + " · illustrative image",
+    image: "/images/dish" + (id > 8 ? id : pic) + ".webp",
+    alt: name + " · illustrative image",
     featured: id < 6,
     status:
       id === 13

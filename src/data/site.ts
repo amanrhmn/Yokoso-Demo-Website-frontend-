@@ -17,7 +17,7 @@ export const floor = {
   version: blender ? 2 : 1,
   model: blender ? "/models/restaurant-v2.glb" : "/models/restaurant.glb",
   entryX: blender ? -2.27 : 0,
-  preview: blender ? "/images/preview-v2.webp" : "/images/preview.webp",
+  preview: blender ? "/images/preview-v3.webp" : "/images/preview.webp",
   width: 14,
   depth: 11,
 };

@@ -1,0 +1,295 @@
+@media (min-width: 961px) {
+  header button[aria-label="Open navigation"] {
+    display: none;
+  }
+}
+#highlights a:hover,
+.cardHeading b {
+  color: var(--gold);
+}
+body:has(.visitPage) footer .contact {
+  display: none;
+}
+.visitPage .contact {
+  margin-top: 2rem;
+}
+.visitPage .contact a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.story img,
+.gridCards img {
+  border-radius: 12px;
+}
+.gridCards > *:focus-visible {
+  outline-offset: 4px;
+}
+.featured h3,
+.cardHeading h3 {
+  margin: 0;
+}
+.featured h3 {
+  margin-top: 14px;
+}
+.dishMeta {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.browse {
+  padding-top: clamp(30px, 5vw, 70px);
+}
+.browseBar {
+  padding: 12px 0 20px;
+}
+.searchBox {
+  position: relative;
+  max-width: 450px;
+}
+.searchBox svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+}
+.searchBox input[type="search"]:not(.panel input) {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  margin: 0;
+  font-size: 16px;
+  border-radius: 12px;
+}
+.browse .rail {
+  margin: 16px 0 4px;
+}
+.resultLine,
+.cardHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.resultLine {
+  font-size: 14px;
+  color: #d9cfc4;
+}
+.resultLine button.under {
+  margin: 0;
+  font-size: 14px;
+}
+.cardHeading {
+  margin: 16px 0 5px;
+}
+.cardHeading svg,
+.cardHeading b {
+  flex: none;
+}
+.cardHeading b {
+  font-weight: 500;
+  font-size: 17px;
+}
+.browse .gridCards strong {
+  font-size: 14px;
+}
+.modal.lightbox img {
+  touch-action: pan-y pinch-zoom;
+  max-height: min(70dvh, calc(100dvh - 192px));
+  border-radius: 12px;
+}
+.modal.lightbox {
+  background: #17130f;
+}
+.progressDots {
+  display: flex;
+  gap: 6px;
+  margin: 18px 0 14px;
+}
+.progressDots span {
+  flex: 1;
+  background: #ffffff30;
+  height: 3px;
+  border-radius: 4px;
+}
+.progressDots .done {
+  background: var(--gold);
+}
+.scene {
+  background: radial-gradient(ellipse at 50% 45%, #554234, #231c17 76%);
+  border: 1px solid var(--line);
+  isolation: isolate;
+}
+.scene canvas,
+.walkKeys button {
+  touch-action: none;
+}
+.scene.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+}
+body:has(.scene.expanded) {
+  overflow: hidden;
+}
+body:has(.scene.expanded) .mobile {
+  display: none;
+}
+.tourModes,
+.displayTools,
+.walkKeys,
+.insideHint,
+.fullChoice {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  gap: 5px;
+}
+.tourModes {
+  top: 9px;
+  left: 9px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 114px);
+}
+.displayTools {
+  top: 9px;
+  right: 9px;
+}
+.walkKeys,
+.insideHint {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.walkKeys + .insideHint {
+  bottom: 62px;
+}
+.scene :is(.tourModes, .displayTools, .walkKeys, .tools) button,
+.scene .fullChoice,
+.insideHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #161410ec;
+  color: #fff5df;
+  border: 1px solid #e4c28b55;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 0 12px;
+  box-shadow: 0 3px 9px #0002;
+  min-height: 44px;
+}
+.scene :is(.tools, .displayTools, .walkKeys) button {
+  padding: 0;
+  width: 44px;
+}
+.scene
+  :is(.tourModes, .displayTools, .walkKeys, .tools)
+  button:is(:hover, :focus-visible, :active),
+.scene .fullChoice {
+  background: var(--gold);
+  color: #20190f;
+}
+.scene .fullChoice {
+  bottom: 9px;
+  left: 9px;
+}
+.insideHint {
+  padding: 7px 12px;
+  min-height: 30px;
+  text-align: center;
+  width: max-content;
+  max-width: 96%;
+  pointer-events: none;
+}
+.marker span {
+  border-radius: 7px;
+}
+.marker .capacity {
+  display: none;
+  color: inherit;
+  font: inherit;
+}
+@media (hover: hover) {
+  .marker:hover .capacity,
+  .marker:focus-visible .capacity {
+    display: inline;
+  }
+}
+@media (max-width: 960px) {
+  .hero:before {
+    background:
+      linear-gradient(90deg, #0e0a07db, transparent 110%),
+      linear-gradient(#09070673, #09070630 40%, #09070699);
+  }
+  .filters.rail {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+    scrollbar-color: #ae8c5355 transparent;
+    padding: 4px 0;
+    overscroll-behavior-x: contain;
+  }
+  .rail > * {
+    flex: none;
+    white-space: nowrap;
+  }
+  .browseBar {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    background: var(--ink, #15120f);
+    margin: 0 calc(-1 * var(--pad));
+    padding: 10px var(--pad) 4px;
+    box-shadow: 0 8px 18px #0002;
+  }
+  .browse .rail {
+    margin: 6px 0 0;
+  }
+  .browse .gridCards {
+    margin-top: 14px;
+  }
+  .searchBox {
+    max-width: none;
+  }
+  .browse .gridCards button {
+    scroll-margin-top: 180px;
+  }
+}
+@media (max-width: 600px) {
+  .scene .tourModes button {
+    font-size: 12px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .scene .tourModes button:nth-child(2) {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 5px);
+    white-space: nowrap;
+  }
+  @media (max-width: 374px) {
+    .scene .tourModes button:nth-child(2) svg {
+      display: none;
+    }
+    .scene .tourModes button {
+      font-size: 11px;
+      padding: 0 4px;
+    }
+    .scene .tourModes button:first-child svg {
+      display: none;
+    }
+  }
+  .scene.expanded .fullChoice {
+    bottom: 61px;
+  }
+  .insideHint {
+    font-size: 11px;
+  }
+  .intro h1 {
+    text-shadow: 0 4px 20px #0007;
+  }
+}

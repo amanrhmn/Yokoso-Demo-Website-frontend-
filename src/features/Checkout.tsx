@@ -52,6 +52,23 @@ export default function Checkout({ step }: { step: string }) {
     <section className="backdrop">
       <div className="box checkout">
         <div className="eyebrow">Reservation · {finish ? "Demo" : step}</div>
+        <div
+          className="progressDots"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={3}
+          aria-valuenow={finish ? 3 : step === "review" ? 2 : 1}
+          aria-label="Booking progress"
+        >
+          {["Details", "Review", "Confirmation"].map((s, i) => (
+            <span
+              key={s}
+              className={
+                i <= (finish ? 2 : step === "review" ? 1 : 0) ? "done" : ""
+              }
+            />
+          ))}
+        </div>
         <h2>
           {finish
             ? "Demo complete"
@@ -70,7 +87,8 @@ export default function Checkout({ step }: { step: string }) {
         <p>
           {day(visit.date)} · {pretty(visit.time)} Dhaka
           <br />
-          {visit.guests} guests · {id} · {table.zone}
+          {visit.guests} {visit.guests === 1 ? "guest" : "guests"} · {id} ·{" "}
+          {table.zone}
         </p>
         {!finish && (
           <Link className="under" href={url(visit)}>
@@ -99,6 +117,7 @@ export default function Checkout({ step }: { step: string }) {
                   <textarea {...register(k)} />
                 ) : (
                   <input
+                    autoComplete={k}
                     type={["text", "tel", "email"][i]}
                     {...register(k)}
                     aria-invalid={!!errors[k]}

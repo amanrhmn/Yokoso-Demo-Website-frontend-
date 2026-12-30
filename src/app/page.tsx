@@ -51,10 +51,19 @@ export default function Home() {
       </div>
       <div id="highlights">
         {[Fish, Utensils, Soup, UsersRound].map((Icon, i) => (
-          <span key={i}>
-            <Icon />
-            {["Sushi", "Dim Sum", "Ramen", "Group Dining"][i]}
-          </span>
+          <Link
+            key={i}
+            href={
+              i === 3
+                ? "/reservations"
+                : "/menu?category=" + ["Sushi", "Dim%20Sum", "Ramen"][i]
+            }
+          >
+            <span>
+              <Icon />
+              {["Sushi", "Dim Sum", "Ramen", "Group Dining"][i]}
+            </span>
+          </Link>
         ))}
       </div>
       <section className="split light">
@@ -76,8 +85,8 @@ export default function Home() {
             Step inside <em>Yōkoso.</em>
           </h2>
           <p>
-            Look around the dining room, from the window seats to the round
-            tables at its heart. Choose a spot for your visit.
+            Explore the window seats and round tables, then see the room from
+            your seat before you choose.
           </p>
           <Link prefetch={false} className="btn" href={tour}>
             <Box />
@@ -90,7 +99,13 @@ export default function Home() {
         <h2>In the dining room</h2>
         <div className="gridCards">
           {gallery.slice(0, 3).map((g) => (
-            <Link href="/gallery?category=Interiors" key={g.caption}>
+            <Link
+              href={
+                "/gallery?category=Interiors&item=" +
+                encodeURIComponent(g.caption)
+              }
+              key={g.caption}
+            >
               <Image width={600} height={600} src={g.image} alt="" />
               <h3>{g.caption}</h3>
             </Link>
@@ -100,18 +115,29 @@ export default function Home() {
           View gallery ↗
         </Link>
       </section>
-      <section className="light">
+      <section className="light featured">
         <div className="eyebrow">From the kitchen</div>
         <h2>Featured dishes</h2>
         <div className="gridCards">
           {dishes.slice(0, 6).map((d) => (
-            <Link key={d.id} href={"/menu?category=" + d.category}>
+            <Link
+              key={d.id}
+              href={
+                "/menu?category=" +
+                encodeURIComponent(d.category) +
+                "&item=" +
+                encodeURIComponent(d.name)
+              }
+            >
               <Image width={400} height={400} src={d.image} alt={d.alt} />
               <h3>{d.name}</h3>
+              <span className="dishMeta">
+                {d.category} · ৳{d.price}
+              </span>
             </Link>
           ))}
         </div>
-        <div className="filters">
+        <div className="filters rail">
           {categories.map((c) => (
             <Link key={c} href={"/menu?category=" + c}>
               {c}

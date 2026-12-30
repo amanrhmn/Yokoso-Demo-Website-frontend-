@@ -13,6 +13,7 @@ export function batchRoom(scene: Group) {
     if (o.name.startsWith("table_")) {
       if (!resolveMesh(o.name)) throw Error("Unknown tabletop");
       const top = o.clone(false);
+      top.castShadow = top.receiveShadow = true;
       top.matrix.copy(o.matrixWorld);
       top.matrixAutoUpdate = false;
       result.add(top);
@@ -27,6 +28,8 @@ export function batchRoom(scene: Group) {
     const { geometry, material } = list[0];
     const batch = new InstancedMesh(geometry, material, list.length);
     list.forEach((o, i) => batch.setMatrixAt(i, o.matrixWorld));
+    batch.receiveShadow = true;
+    batch.castShadow = Array.isArray(material) || material.name !== "YK Glass";
     batch.raycast = () => {};
     result.add(batch);
   }

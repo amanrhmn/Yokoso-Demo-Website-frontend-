@@ -2,6 +2,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./globals.css";
+import "./polish.css";
 import Nav from "@/components/Nav";
 import { Contact } from "@/components/shared";
 export const metadata = {
@@ -26,9 +27,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer>
           <Contact />
           <small>
-            Yōkoso · Private demonstration by Ultra Bulb IT · AI-generated
-            imagery and illustrative seating. Hours and prices subject to
-            confirmation.
+            Yōkoso · Interactive concept by Ultra Bulb IT · AI-generated imagery
+            and illustrative seating. Hours and prices subject to confirmation.
           </small>
         </footer>
       </body>

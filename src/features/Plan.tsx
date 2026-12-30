@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useBooking, applyVisit, update } from "@/stores/booking";
 import { floor, tables } from "@/data/site";
@@ -12,7 +12,7 @@ import { notice } from "@/components/shared";
 import VisitForm from "./VisitForm";
 import Viewer from "@/scene/Viewer";
 export const symbols = {
-  Unchecked: "?",
+  Unchecked: "",
   Available: "○",
   Selected: "✓",
   Booked: "×",
@@ -29,7 +29,7 @@ export default function Plan() {
   const params = useSearchParams(),
     { view, visit, id, message } = useBooking(),
     [edit, editing] = useState(false),
-    [open, inspect] = useState(false),
+    [open, inspect] = useState(Boolean(id)),
     [ready, set] = useState(false);
   useEffect(() => {
     const v = {
@@ -71,16 +71,22 @@ export default function Plan() {
     const s = getAvailability(t, current);
     return s === "Available" && t.id === id ? "Selected" : s;
   });
+  const [selection, reveal] = useState(0);
   function pick(value: string) {
     update({ id: value, message: undefined });
     inspect(true);
-    if (view !== "List" && matchMedia("(max-width: 960px)").matches)
-      requestAnimationFrame(() =>
-        document
-          .querySelector(".workspace .sheet")
-          ?.scrollIntoView({ block: "nearest" }),
-      );
+    reveal((count) => count + 1);
   }
+  useLayoutEffect(() => {
+    if (
+      selection &&
+      !document.querySelector(".scene.expanded") &&
+      matchMedia("(max-width: 960px)").matches
+    )
+      document
+        .querySelector(".workspace .sheet")
+        ?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [selection]);
   const status = states.find((_, i) => tables[i].id === id);
   if (!ready) return <section>Preparing the floor…</section>;
   return (
@@ -208,19 +214,27 @@ export default function Plan() {
               </text>
             </svg>
           )}
-          <div className="legend">
-            {Object.entries(symbols).map(([s, icon]) => (
-              <span key={s} data-state={s}>
-                {icon} {s}
-              </span>
-            ))}
-          </div>
+          {current ? (
+            <div className="legend">
+              {Object.entries(symbols)
+                .filter(([s]) => s !== "Unchecked")
+                .map(([s, icon]) => (
+                  <span key={s} data-state={s}>
+                    {icon} {s}
+                  </span>
+                ))}
+            </div>
+          ) : (
+            <p className="hint">
+              Choose a date and time to check availability.
+            </p>
+          )}
         </div>
         <aside
           aria-live="polite"
           className={"box " + (open && selected ? "sheet" : "")}
         >
-          {selected && status ? (
+          {open && selected && status ? (
             <>
               <button
                 className="close"
@@ -235,13 +249,17 @@ export default function Plan() {
                 <br />
                 {selected.shape === "round"
                   ? "Round timber table"
-                  : selected.capacity === 6
-                    ? "Cream group seating"
-                    : "Rectangular table"}
+                  : selected.id === "T07"
+                    ? "Bench and two chairs"
+                    : selected.capacity === 6
+                      ? "Cream group seating"
+                      : "Rectangular table"}
               </p>
-              <span data-state={status}>
-                {symbols[status]} {status}
-              </span>
+              {current && (
+                <span data-state={status}>
+                  {symbols[status]} {status}
+                </span>
+              )}
               {!current ? (
                 <button className="btn" onClick={() => editing(true)}>
                   Choose date and time

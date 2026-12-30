@@ -3,7 +3,7 @@ export const metadata = { title: "Contact" };
 export default function Page() {
   return (
     <>
-      <section className="light">
+      <section className="light visitPage">
         <h1>Contact & directions</h1>
         <Contact />
       </section>
